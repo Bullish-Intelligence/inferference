@@ -56,7 +56,25 @@
     "root": {
       "inputs": {
         "devenv": "devenv",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "siteman": "siteman"
+      }
+    },
+    "siteman": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795987009,
+        "narHash": "sha256-XxpolMGL7mgG4B3Kp/eQGcemzpFJhOZ48PJYRKA4VuM=",
+        "owner": "Bullish-Intelligence",
+        "repo": "siteman",
+        "rev": "957d6e77954987fe3bb1d5fb76b110ea8ab816d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Bullish-Intelligence",
+        "ref": "v0.3.0",
+        "repo": "siteman",
+        "type": "github"
       }
     }
   },

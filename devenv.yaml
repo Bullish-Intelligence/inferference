@@ -10,6 +10,12 @@
 inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
+  siteman:
+    url: github:Bullish-Intelligence/siteman?ref=v0.3.0
+    flake: false
+
+imports:
+  - siteman/module
 
 nixpkgs:
   permitted_unfree_packages:
