@@ -1,0 +1,34 @@
+{{- /* Home page: an optional hero, the page content, then the newest posts. The hero comes from params.siteman.hero. */ -}}
+{{- $hero := (site.Params.siteman | default dict).hero -}}
+{{- if $hero }}
+<section class="home-hero">
+  {{- with $hero.eyebrow }}
+  <p class="eyebrow">{{ . }}</p>
+  {{- end }}
+  <h1>{{ $hero.title | default $.Site.Title }}</h1>
+  {{- with $hero.lede }}
+  <p class="home-lede">{{ . }}</p>
+  {{- end }}
+  {{- with $hero.actions }}
+  <p class="hero-actions">
+    {{- range . }}
+    {{- $href := .href | default "" }}
+    {{- if not (or (hasPrefix $href "http") (hasPrefix $href "/") (hasPrefix $href "#") (hasPrefix $href "mailto:")) }}{{ $href = $href | relURL }}{{ end }}
+    <a class="button button-{{ if eq .style "secondary" }}secondary{{ else }}primary{{ end }}" href="{{ $href }}">{{ .text }}</a>
+    {{- end }}
+  </p>
+  {{- end }}
+</section>
+<div class="home-content">{{ .Content }}</div>
+{{- else }}
+<h1>{{ .Site.Title }}</h1>
+{{ .Content }}
+{{- end }}
+{{- $posts := where .Site.RegularPages "Section" "posts" }}
+{{- with $posts }}
+  <h2>Recent posts</h2>
+  {{ partial "siteman/page-list.html" (dict "pages" (first 5 .) "level" 3) }}
+  {{- with site.GetPage "/posts" }}
+    <p><a href="{{ .RelPermalink }}">All posts</a></p>
+  {{- end }}
+{{- end }}

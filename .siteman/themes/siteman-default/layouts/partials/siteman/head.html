@@ -1,0 +1,63 @@
+{{- /* Head content. Every URL here goes through RelPermalink, Permalink, or relURL, so a subpath baseURL works. */ -}}
+{{- $description := "" -}}
+{{- with .Description }}{{ $description = . }}
+{{- else }}
+  {{- if and .IsPage (not .IsHome) }}{{ $description = .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}
+  {{- else }}{{ with .Site.Params.description }}{{ $description = . }}{{ end }}
+  {{- end }}
+{{- end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ if or .IsHome (eq .Kind "404") }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+{{- with $description }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $description }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+{{- end }}
+{{- end }}
+{{- /* Colour tokens first, then the theme styles. A site can shadow either file in .siteman/assets/css/. */ -}}
+{{- with resources.Get "css/siteman-tokens.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- with resources.Get "css/siteman-default.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- /* Colour params: [params.siteman.colors.light] and [params.siteman.colors.dark]. Only known token names pass. */ -}}
+{{- $cfg := site.Params.siteman | default dict -}}
+{{- $colors := $cfg.colors | default dict -}}
+{{- $allowed := slice "bg" "fg" "muted" "accent" "border" "code_bg" "tag_bg" "accent_contrast" "surface" "code_comment" "code_keyword" "code_string" "code_function" "code_number" -}}
+{{- $light := "" -}}
+{{- $dark := "" -}}
+{{- range $mode := slice "light" "dark" }}
+  {{- $table := index $colors $mode }}
+  {{- if reflect.IsMap $table }}
+    {{- range $key, $value := $table }}
+      {{- $value = printf "%v" $value }}
+      {{- if and (in $allowed $key) (not (findRE `[<>{};]` $value)) }}
+        {{- $decl := printf "--%s: %s; " (replace $key "_" "-") $value }}
+        {{- if eq $mode "light" }}{{ $light = print $light $decl }}{{ else }}{{ $dark = print $dark $decl }}{{ end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if or $light $dark }}
+<style>
+  {{- with $light }}
+  @media not (prefers-color-scheme: dark) { :root { {{ . | safeCSS }}} }
+  {{- end }}
+  {{- with $dark }}
+  @media (prefers-color-scheme: dark) { :root { {{ . | safeCSS }}} }
+  {{- end }}
+</style>
+{{- end }}
+{{ partial "siteman/head-extra.html" . }}

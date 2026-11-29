@@ -1,0 +1,8 @@
+{{- /* One card. Params: title, href. The inner text is the description. A relative href goes through relURL. */ -}}
+{{- $href := .Get "href" | default "" -}}
+{{- if not (or (hasPrefix $href "http://") (hasPrefix $href "https://")) }}{{ $href = $href | relURL }}{{ end -}}
+<a class="task-card" href="{{ $href }}">
+  <span class="card-title">{{ .Get "title" }}</span>
+  <span class="card-description">{{ .Inner | markdownify }}</span>
+  <span class="card-arrow" aria-hidden="true">→</span>
+</a>

@@ -1,0 +1,69 @@
+{{ define "main" }}
+  {{- $cfg := site.Params.siteman | default dict -}}
+  {{- if eq ($cfg.layout | default "simple") "docs" }}
+  {{- /* A page without headings has an empty list: Hugo still returns the wrapper nav. */ -}}
+  {{- $toc := "" }}
+  {{- if in .TableOfContents "<li" }}{{ $toc = .TableOfContents }}{{ end }}
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation pages">
+      <a class="sidebar-home" href="{{ site.Home.RelPermalink }}">{{ $cfg.sidebar_home | default "Home" }}</a>
+      {{- range site.Sections.ByWeight }}
+      <section class="sidebar-section">
+        <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+        <ul>
+          {{- range .RegularPages.ByWeight }}
+          <li><a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+      {{- with where site.RegularPages "Section" "" }}
+      <section class="sidebar-section">
+        <h2><a href="{{ site.Home.RelPermalink }}">{{ $cfg.root_title | default "Pages" }}</a></h2>
+        <ul>
+          {{- range .ByWeight }}
+          <li><a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </aside>
+    <article class="docs-article">
+      <header class="article-header">
+        <p class="eyebrow">{{ with .Section }}{{ . | title }}{{ else }}{{ $cfg.docs_label | default "Documentation" }}{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="article-description">{{ . }}</p>
+        {{- end }}
+      </header>
+      {{- if $toc }}
+      <nav class="mobile-toc" aria-label="On this page">
+        <details>
+          <summary>On this page</summary>
+          {{ $toc }}
+        </details>
+      </nav>
+      {{- end }}
+      <div class="article-content">{{ .Content }}</div>
+    </article>
+    {{- with $toc }}
+    <aside class="page-toc" aria-label="On this page">
+      <p>On this page</p>
+      {{ . }}
+    </aside>
+    {{- end }}
+  </div>
+  {{- else }}
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ partial "siteman/meta.html" . }}
+    {{ .Content }}
+  </article>
+  {{- if or .PrevInSection .NextInSection }}
+    <nav class="pager" aria-label="Pages in this section">
+      {{- with .NextInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .LinkTitle }}</a>{{ end }}
+      {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} &rarr;</a>{{ end }}
+    </nav>
+  {{- end }}
+  {{- end }}
+{{ end }}

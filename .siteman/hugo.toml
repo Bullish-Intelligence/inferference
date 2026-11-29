@@ -1,0 +1,135 @@
+baseURL = "https://example.com/"
+locale  = "en-us"
+title   = "Inferference"
+
+# Hugo runs inside .siteman/. All paths below are relative to that directory.
+contentDir   = "content"
+assetDir     = "assets"
+staticDir    = ["static"]
+layoutDir    = "layouts"
+archetypeDir = "archetypes"
+themesDir    = "themes"
+resourceDir  = "resources"
+publishDir   = "public"
+
+# Project layouts override the theme. Keep siteman-default last as a fallback.
+theme = ["siteman-default"]
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+
+  # The docs layout lists the headings of level 2 and 3 in "On this page".
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# List a remote theme before siteman-default. siteman-sync fetches its modules.
+# theme = ["github.com/theme-author/theme-name", "siteman-default"]
+
+# siteman-default shows a docs layout: a sidebar, a table of contents, and
+# heading anchors. Set layout = "simple" for a plain blog layout.
+  [params.siteman]
+  layout = "docs"
+  sidebar_home = "Home"
+  root_title = "Platform"
+  docs_label = "Inferference"
+
+[params]
+  description = "Build, inspect, and measure a model-agnostic inference platform with a decode path you control."
+
+  [params.siteman.hero]
+    eyebrow = "Inference, open to inspection"
+    lede = "Build a llama.cpp runtime you control, then study its decode path, state, and placement through Python."
+
+    [[params.siteman.hero.actions]]
+      text = "Start here"
+      href = "getting-started/quickstart/"
+      style = "primary"
+
+    [[params.siteman.hero.actions]]
+      text = "Explore concepts"
+      href = "concepts/architecture/"
+      style = "secondary"
+
+  [params.siteman.colors.light]
+    bg = "#f7f8f5"
+    fg = "#18211f"
+    muted = "#52615c"
+    accent = "#075e52"
+    accent_contrast = "#ffffff"
+    border = "#d8e0dc"
+    surface = "#ffffff"
+    code_bg = "#edf2ef"
+    tag_bg = "#e4eeea"
+    code_comment = "#536a5f"
+    code_keyword = "#7a3e83"
+    code_string = "#885600"
+    code_function = "#075e52"
+    code_number = "#a44727"
+
+  [params.siteman.colors.dark]
+    bg = "#101918"
+    fg = "#e6eeeb"
+    muted = "#a6b8b1"
+    accent = "#79d9c4"
+    accent_contrast = "#10211d"
+    border = "#31423d"
+    surface = "#182321"
+    code_bg = "#1c2a26"
+    tag_bg = "#243932"
+    code_comment = "#9bb3a7"
+    code_keyword = "#e0a8e8"
+    code_string = "#e9c27c"
+    code_function = "#8be0cc"
+    code_number = "#f0a58a"
+
+[[menus.main]]
+  name = "Quickstart"
+  pageRef = "getting-started/quickstart"
+  weight = 10
+
+[[menus.main]]
+  name = "Concepts"
+  pageRef = "concepts/architecture"
+  weight = 20
+
+[[menus.main]]
+  name = "Serving"
+  pageRef = "guides/serving"
+  weight = 30
+
+[[menus.main]]
+  name = "Experiments"
+  pageRef = "guides/experiments"
+  weight = 40
+
+[[menus.main]]
+  name = "Reference"
+  pageRef = "reference/commands"
+  weight = 50
+
+[[menus.main]]
+  name = "Development"
+  pageRef = "development/verification"
+  weight = 60
+
+# Optional siteman-default features. Remove the leading "# " to enable them.
+#
+#   [params.siteman.colors.light]
+#     accent = "#126b66"
+#     bg     = "#ffffff"
+#
+#   [params.siteman.colors.dark]
+#     accent = "#70d4c5"
+#     bg     = "#10181a"
+#
+#   [params.siteman.hero]
+#     eyebrow = "Static sites"
+#     title   = "My siteman site"
+#     lede    = "One sentence that says what the site is for."
+#
+#     [[params.siteman.hero.actions]]
+#       text  = "Get started"
+#       href  = "docs/getting-started/"
+#       style = "primary"

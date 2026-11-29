@@ -107,3 +107,9 @@ runs/
 
 # Per-machine equivalence measurements (build, device, distributions). See mixed_batch_gates.py.
 ci/runner/measurements/
+# siteman
+/.siteman/public/
+/.siteman/.hugo_build.lock
+/.siteman/resources/
+/.siteman/.cache/
+/.siteman/ext/

@@ -1,0 +1,38 @@
+/* siteman-default colour tokens. Every colour of the theme lives here.
+   Change a colour with [params.siteman.colors.light] and [params.siteman.colors.dark]
+   in hugo.toml. Or copy this file to .siteman/assets/css/siteman-tokens.css and edit it. */
+:root {
+  --bg: #fdfdfc;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --accent: #0a58ca;
+  --border: #d8dee4;
+  --code-bg: #f3f4f6;
+  --tag-bg: #e8eefb;
+  --accent-contrast: #ffffff;
+  --surface: color-mix(in srgb, var(--bg) 94%, var(--accent));
+  --code-comment: #6a737d;
+  --code-keyword: #c2255c;
+  --code-string: #0b7a4b;
+  --code-function: #6f42c1;
+  --code-number: #b35900;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a;
+    --fg: #e6e8ea;
+    --muted: #9aa4af;
+    --accent: #79b0ff;
+    --border: #2f363d;
+    --code-bg: #1f2429;
+    --tag-bg: #1f2c44;
+    --accent-contrast: #14171a;
+    --code-comment: #8b949e;
+    --code-keyword: #ff7b9c;
+    --code-string: #7ee2a8;
+    --code-function: #c7a6ff;
+    --code-number: #ffb86b;
+  }
+}

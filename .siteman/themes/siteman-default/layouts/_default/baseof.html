@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en" }}">
+  <head>
+    {{ partial "siteman/head.html" . }}
+  </head>
+  <body{{ if eq ((site.Params.siteman | default dict).layout | default "simple") "docs" }} class="layout-docs"{{ end }}>
+    <a class="skip-link" href="#content">Skip to content</a>
+    {{ partial "siteman/header.html" . }}
+    <main id="content">{{ block "main" . }}{{ end }}</main>
+    {{ partial "siteman/footer.html" . }}
+    {{ partial "siteman/body-end.html" . }}
+  </body>
+</html>

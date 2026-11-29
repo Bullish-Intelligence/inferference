@@ -1,0 +1,9 @@
+{{- /* Heading with an optional anchor link. Anchors default on for the docs layout and off otherwise. params.siteman.anchors overrides the default. Each heading ends with a newline, as Hugo's own heading output does. */ -}}
+{{- $cfg := site.Params.siteman | default dict -}}
+{{- $anchors := eq ($cfg.layout | default "simple") "docs" -}}
+{{- if isset $cfg "anchors" }}{{ $anchors = $cfg.anchors }}{{ end -}}
+{{- if $anchors -}}
+<h{{ .Level }} id="{{ .Anchor }}"><a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section">#</a>{{ .Text | safeHTML }}</h{{ .Level }}>
+{{ else -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }}</h{{ .Level }}>
+{{ end -}}
