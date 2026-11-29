@@ -31,6 +31,13 @@ release can break compatibility. Each break has a migration step below.
 - Tests: the experiment tests wait up to 60 s, not 8 s, for a fake server to
   reach a workload request. A loaded host no longer ends the wait early.
 
+## 0.4.4
+
+### Added
+
+- Documentation: add a siteman site for setup, architecture, serving, experiments,
+  commands, configuration, and development.
+
 ## 0.4.3
 
 ### Changed
